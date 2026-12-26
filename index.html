@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contrast Desk</title>
+<style>
+*{box-sizing:border-box}body{background:#fbf9f4;color:#231d2f;margin:0;font:16px/1.45 system-ui}
+main{width:min(92%,960px);margin:44px auto}header,.controls,.meta,.bottom,.sample{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{border-bottom:2px solid;padding-bottom:12px}h1{margin:0;font:bold clamp(31px,5vw,49px) Georgia;letter-spacing:-.045em}
+label,small,output{font:600 12px monospace;text-transform:uppercase;letter-spacing:1px}
+label{display:block;margin:24px 0 8px}input,select,button{padding:12px 14px;border:1px solid #aaa3aa;border-radius:6px;font:inherit;color:inherit;background:white}
+input{min-width:0;flex:1;font-family:monospace}button,select{cursor:pointer}button{background:#272338;color:white;border-color:#272338}
+button:hover{background:#534b72}#strip{display:flex;height:28px;border-radius:5px;overflow:hidden;margin-top:12px}
+#strip span{flex:1}.meta{margin:24px 0 14px}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:16px}
+article{border:1px solid #e1dcd8;border-radius:10px;overflow:hidden;background:white}
+.sample{padding:22px;min-height:120px}.sample span{font:54px Georgia;letter-spacing:-.04em}
+.sample strong{font-size:24px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.bottom{padding:13px}.bottom button{font-size:13px;padding:8px 10px}
+code{font:13px monospace}#message{margin:0 0 12px;font-size:14px;color:#7d3412;overflow-wrap:anywhere}
+footer{font-size:14px;margin-top:26px;color:#585161}#message:empty{display:none}
+@media(max-width:650px){main{margin:24px auto}.controls{flex-wrap:wrap}input{flex-basis:100%}.controls>*{flex-grow:1}select,button{font-size:14px}.meta{flex-wrap:wrap}}
+</style>
+<main>
+<header><h1>Contrast Desk</h1><small>RGB / Hex</small></header>
+<form id="palette">
+<label for="colors">Palette · 2–12 colors</label>
+<div class="controls"><input id="colors" value="#251E39 #EDE6FD #FFBA62 #174D44 #B9EDCD" spellcheck="false">
+<select id="min" aria-label="Minimum contrast">
+<option value="1">All pairs</option><option value="3">3:1 and up</option>
+<option value="4.5" selected>4.5:1 and up</option><option value="7">7:1 and up</option>
+</select><button>Compare</button></div>
+</form>
+<div id="strip"></div>
+<div class="meta"><output id="count"></output><button id="swap">Swap text and background</button></div>
+<div id="message" role="status"></div>
+<div id="cards"></div>
+<footer>Opaque colors only. Each pair appears once. The filter uses full precision before rounding for display.</footer>
+</main>
+<script src="contrast.js"></script><script src="app.js"></script>
+</html>
